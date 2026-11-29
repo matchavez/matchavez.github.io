@@ -15,7 +15,7 @@ description: Mat Chavez's competitive golf record — interclub pennant results 
 | ------- | -------------- | -------- | --------- | ----------- |
 | 08 Nov  | @ Templeton    | Loss     | _3 & 2_   | 4.5-3.5 Win |
 | 22 Nov  | Coringa        | Win      | 2 Up      | 3.5-4.5 Loss |
-| 29 Nov  | @ Russley      |          |           |             |
+| 29 Nov  | @ Russley      | Loss     | _5 & 4_   | 1-7 Loss    |
 | 06 Dec  | @ Bottle Lake  |          |           |             |
 | 13 Dec  | Waimairi Beach |          |           |             |
 | 24 Jan  | @ Avondale     |          |           |             |
@@ -23,7 +23,7 @@ description: Mat Chavez's competitive golf record — interclub pennant results 
 | 14 Feb  | Harewood       |          |           |             |
 | 28 Feb  | Christchurch   |          |           |             |
 | 21 Mar  | Clearwater     |          |           |             |
-| 2026-27 | Season Record  | 1w 0d 1l | r.s. 2/4  | 1w 0d 1l    |
+| 2026-27 | Season Record  | 1w 0d 2l | r.s. 2/6  | 1w 0d 2l    |
 
 ### 2026 Simon Cup for McLeans Island
 
