@@ -58,4 +58,4 @@ I also wrote down how to tell the two connections apart, so the next check is on
 ioreg -r -c IOHIDDevice -l | grep -E '"(Product|Transport)" ='
 ```
 
-On the receiver, the mouse comes through as "USB Receiver" over USB. On Bluetooth, it shows up as "LIFT" over Bluetooth Low Energy. Run on 25 November, it would have shown the whole problem.
+On the receiver, the mouse comes through as "USB Receiver" over USB. On Bluetooth, it shows up as "LIFT" over Bluetooth Low Energy. Run on 25 November, it would have shown the whole problem in about ten seconds.
