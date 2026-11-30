@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0 # full history, so ai_blog.py can date a post from git
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       # Pinned to the version known to build this site. Upgrade on
