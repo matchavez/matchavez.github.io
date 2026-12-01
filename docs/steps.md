@@ -1,3 +1,7 @@
+---
+title: Steps
+---
+
 ## Steps
 
 Did an install of https://squidfunk.github.io/mkdocs-material/getting-started/ 

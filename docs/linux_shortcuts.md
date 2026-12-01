@@ -196,4 +196,4 @@ Page through a file ➜ less [name-of-the-file]
 
 
 
-> Source: https://dev.to/mauro_codes/linux-terminal-the-ultimate-cheat-sheet-part-2-11ge?utm_source=DigitalOcean_Newsletter
+> Source: https://dev.to/mauro_codes/linux-terminal-the-ultimate-cheat-sheet-part-2-11ge
