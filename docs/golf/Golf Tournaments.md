@@ -11,19 +11,19 @@ description: Mat Chavez's competitive golf record — interclub pennant results 
 ### 2026-27 Metro A for McLeans Island:
 [http://www.canterburygolf.co.nz/interclub/canterbury-mens/metro-a/](https://www.canterburygolf.co.nz/interclub/men/metro-a/)
 
-| Date    | Opponent       | Result   | Score     | Team        |
-| ------- | -------------- | -------- | --------- | ----------- |
-| 08 Nov  | @ Templeton    | Loss     | _3 & 2_   | 4.5-3.5 Win |
-| 22 Nov  | Coringa        | Win      | 2 Up      | 3.5-4.5 Loss |
-| 29 Nov  | @ Russley      | Loss     | _5 & 4_   | 1-7 Loss    |
-| 06 Dec  | @ Bottle Lake  |          |           |             |
-| 13 Dec  | Waimairi Beach |          |           |             |
-| 24 Jan  | @ Avondale     |          |           |             |
-| 31 Jan  | @ Waitikiri    |          |           |             |
-| 14 Feb  | Harewood       |          |           |             |
-| 28 Feb  | Christchurch   |          |           |             |
-| 21 Mar  | Clearwater     |          |           |             |
-| 2026-27 | Season Record  | 1w 0d 2l | r.s. 2/6  | 1w 0d 2l    |
+| Date    | Opponent       | Result   | Score    | Team         |
+| ------- | -------------- | -------- | -------- | ------------ |
+| 08 Nov  | @ Templeton    | Loss     | _3 & 2_  | 4.5-3.5 Win  |
+| 22 Nov  | Coringa        | Win      | 2 Up     | 3.5-4.5 Loss |
+| 29 Nov  | @ Russley      | Loss     | _5 & 4_  | 1-7 Loss     |
+| 06 Dec  | @ Bottle Lake  | Win      | 5 & 3    | 3-5 Loss     |
+| 13 Dec  | Waimairi Beach |          |          |              |
+| 24 Jan  | @ Avondale     |          |          |              |
+| 31 Jan  | @ Waitikiri    |          |          |              |
+| 14 Feb  | Harewood       |          |          |              |
+| 28 Feb  | Christchurch   |          |          |              |
+| 21 Mar  | Clearwater     |          |          |              |
+| 2026-27 | Season Record  | 2w 0d 2l | r.s. 4/8 | 1w 0d 3l     |
 
 ### 2026 Simon Cup for McLeans Island
 
