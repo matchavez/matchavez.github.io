@@ -2893,3 +2893,22 @@ html body.has-masthead .mc-sign--rp .mc-stick .mc-stick__pole.mc-sign__post { tr
 html body.has-masthead .mc-sign--rp .mc-face--h-left  { transform: rotateY(var(--post-twist)) rotateY(-90deg); }
 html body.has-masthead .mc-sign--rp .mc-face--h-right { transform: translateX(calc(-1 * var(--pw))) rotateY(var(--post-twist)) translateX(calc(-1 * (calc(-1 * var(--pw))))) rotateY(90deg); }
 html body.has-masthead .mc-sign--rp .mc-face--h-cap   { transform: translateX(calc(-1 * var(--ph))) rotateY(var(--post-twist)) translateX(calc(-1 * (calc(-1 * var(--ph))))) rotateX(90deg); }
+
+/* ================================================================
+   First paint (7 Dec 2026): the signs show once, in place, in their
+   own fonts. The scene stays hidden until the inline script in
+   overrides/main.html has placed it on the photo and the sign fonts
+   (EB Garamond 800 and 400, Archivo Sign) and the map picture are
+   ready, or 2 s have passed; then the script adds body.mc-ready.
+   Before, the sign could show first in the fallback fonts (Georgia,
+   Arial) and change when the real fonts came in. If the script never
+   gets that far, the animation below shows the scene after 3 s.
+   Without JavaScript there is no has-masthead class, so this rule
+   does not apply and the page is as before. The settled look is not
+   changed.
+   ================================================================ */
+html body.has-masthead:not(.mc-ready) .mc-scene {
+  visibility: hidden;
+  animation: mc-scene-show 0s linear 3s forwards;
+}
+@keyframes mc-scene-show { to { visibility: visible; } }

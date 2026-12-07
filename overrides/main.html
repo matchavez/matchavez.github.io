@@ -6,12 +6,36 @@
   via the extrahead block. Values fall back from page meta -> site config.
 -#}
 {% block extrahead %}
-  {#- Preload the primary body font (woff2) so it paints sooner; font-display:swap already set in extra.css -#}
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ config.site_url }}stylesheets/fonts/InterMC.var.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ config.site_url }}stylesheets/fonts/InterMCMachine.var.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ config.site_url }}stylesheets/fonts/EBGaramond-800.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ config.site_url }}stylesheets/fonts/EBGaramond-400.woff2">
-  {% if page.is_homepage or page.url == "" %}<link rel="preload" as="image" type="image/webp" href="{{ config.site_url }}images/sign-map-south-island.webp">{% endif %}
+  {#- Preload the primary body font (woff2) so it paints sooner; font-display:swap already set in extra.css.
+      The links are relative (| url), the same address that extra.css asks for, so the
+      preload is used on the live site and on a local preview alike (7 Dec 2026). -#}
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ 'stylesheets/fonts/InterMC.var.woff2' | url }}">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ 'stylesheets/fonts/InterMCMachine.var.woff2' | url }}">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ 'stylesheets/fonts/EBGaramond-800.woff2' | url }}">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ 'stylesheets/fonts/EBGaramond-400.woff2' | url }}">
+  {% if page.is_homepage or page.url == "" %}
+  <link rel="preload" as="image" type="image/webp" href="{{ 'images/sign-map-south-island.webp' | url }}">
+  {#- the sign's small text (site mark, map labels) is in Archivo Sign -#}
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ 'stylesheets/fonts/Archivo-ExtraBold.woff2' | url }}">
+  {#- Home page: always opens in day (see extra.js section 5). The theme
+      reads the stored day/night choice twice while the page loads: in
+      its header script and again when its bundle runs, after this page
+      has set day. With a night choice stored on another page, the cover
+      went to night and back to day while loading (the signs went dark
+      for a moment). Here the theme sees no stored choice on this page
+      only, and does not save one, so the site-wide choice stays as it
+      is for every other page. -#}
+  <script>
+    (function () {
+      try {
+        var get = window.__md_get, set = window.__md_set;
+        if (typeof get !== "function" || typeof set !== "function") return;
+        window.__md_get = function (key) { return key === "__palette" ? null : get.apply(this, arguments); };
+        window.__md_set = function (key) { if (key !== "__palette") return set.apply(this, arguments); };
+      } catch (e) {}
+    })();
+  </script>
+  {% endif %}
   {#- Browser-UI colour matched to each scheme's page background, so it never
       tints the chrome/scrollbar with brand red (see extra.css day/night bg). -#}
   <meta name="theme-color" content="#f4f1e6" media="(prefers-color-scheme: light)">
@@ -59,6 +83,14 @@
     {%- endif -%}
   {%- endfor -%}
 {%- endmacro %}
+
+{#- Home page: mark the page as the cover before the header is drawn,
+    so the header never shows its normal-page look first (the class was
+    only set by docs/index.md, after the header and menus). -#}
+{% block header %}
+  {% if page.is_homepage or page.url == "" %}<script>document.body.classList.add("has-masthead")</script>{% endif %}
+  {{ super() }}
+{% endblock %}
 
 {% block content %}
   {% set ns = namespace(posts=[], prev=none, next=none, found=false) %}
@@ -211,22 +243,45 @@
     </div>
     {#- Place the scene on the photo now, before the first paint, so the
         sign does not jump into place when extra.js runs later. Same sums
-        as extra.js section 6 (which keeps it right on resize). -#}
+        as extra.js section 6 (which keeps it right on resize).
+        Then show the scene (body.mc-ready) only when the sign's fonts and
+        the map picture are ready, or after 2 s at most, so the sign is
+        drawn once, in its final fonts, and does not change after it
+        shows. Until then extra.css keeps the scene hidden (and shows it
+        by itself after 3 s if this script never gets that far). -#}
     <script>
       (function () {
+        var body = document.body, sc = document.querySelector(".mc-scene");
+        var shown = false, show = function () { if (!shown) { shown = true; body.classList.add("mc-ready"); } };
         try {
-          var img = document.querySelector(".masthead img"), sc = document.querySelector(".mc-scene");
-          if (!img || !sc) return;
-          var r = img.getBoundingClientRect();
-          if (!r.width || !r.height) return;
-          var s = Math.max(r.width / 1600, r.height / 1200);
-          var pos = getComputedStyle(img).objectPosition.split(" ");
-          var n = function (v) { var x = parseFloat(v); return isNaN(x) ? 50 : x; };
-          sc.style.setProperty("--ox", (r.left + (r.width - 1600 * s) * n(pos[0]) / 100).toFixed(2) + "px");
-          sc.style.setProperty("--oy", (r.top + (r.height - 1200 * s) * n(pos[1]) / 100).toFixed(2) + "px");
-          sc.style.setProperty("--s", s.toFixed(5));
-          sc.style.setProperty("--rf", (20 / (parseFloat(getComputedStyle(document.documentElement).fontSize) || 20)).toFixed(4));
+          var img = document.querySelector(".masthead img");
+          var r = img && sc ? img.getBoundingClientRect() : null;
+          if (r && r.width && r.height) {
+            var s = Math.max(r.width / 1600, r.height / 1200);
+            var pos = getComputedStyle(img).objectPosition.split(" ");
+            var n = function (v) { var x = parseFloat(v); return isNaN(x) ? 50 : x; };
+            sc.style.setProperty("--ox", (r.left + (r.width - 1600 * s) * n(pos[0]) / 100).toFixed(2) + "px");
+            sc.style.setProperty("--oy", (r.top + (r.height - 1200 * s) * n(pos[1]) / 100).toFixed(2) + "px");
+            sc.style.setProperty("--s", s.toFixed(5));
+            sc.style.setProperty("--rf", (20 / (parseFloat(getComputedStyle(document.documentElement).fontSize) || 20)).toFixed(4));
+          }
         } catch (e) {}
+        try {
+          var waits = [], fonts = document.fonts;
+          if (sc && fonts && fonts.load && fonts.check && window.Promise) {
+            ['800 20px "EB Garamond"', '400 20px "EB Garamond"', '800 20px "Archivo Sign"'].forEach(function (f) {
+              var p = fonts.load(f);
+              if (!fonts.check(f)) waits.push(p);
+            });
+            var map = sc.querySelector(".mc-sign__map img");
+            if (map && !(map.complete && map.naturalWidth)) {
+              waits.push(new Promise(function (ok) { map.addEventListener("load", ok); map.addEventListener("error", ok); }));
+            }
+          }
+          if (!waits.length) { show(); return; }
+          Promise.all(waits.map(function (p) { return p.then(null, function () {}); })).then(show, show);
+          setTimeout(show, 2000);
+        } catch (e) { show(); }
       })();
     </script>
   {% else %}
