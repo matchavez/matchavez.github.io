@@ -1,48 +1,24 @@
 /* ============================================================
-   matchavez.com — "FIELD & MAP", Te Papa Atawhai cut
-   Redesign, July 2026. Supersedes "Ledger" (July 2026).
+   matchavez.com: "Field & Map", Te Papa Atawhai cut.
 
-   The thesis: the homepage is the territory — Mat's own photograph
-   of tussock country near Arthur's Pass, full bleed, with the
-   greeting set in the sky. Every other page is the map of it,
-   in NZ Topo50 / DOC wayfinding language — now taken all the way
-   to the sign standard in DOC's own brand handbook (Sept 2020):
+   The home page is Mat's photograph near Arthur's Pass, full bleed,
+   with a DOC track sign standing in it. Every other page uses the
+   DOC sign standard (brand handbook, Sept 2020):
+     · header and footer: DOC green (#194036) panels, gold (#ffc51d) bar
+     · admonitions: whole signs (green fill, gold serif title,
+       pictogram in a Ranginui-blue chip; caution set = yellow diamond)
+     · dark mode: the sign at night (deep green, gold headlines)
+     · accent: information blue (Ranginui), no orange
 
-     · The sign system IS the site: the header and footer are
-       DOC green (#194036, PMS 553) panels with a DOC gold
-       (#ffc51d, PMS 123) bar; admonitions are whole signs —
-       green fill, gold serif headline, pictogram in a Ranginui
-       blue chip (yellow alert diamond for the caution set).
-       Solid in both schemes: a sign is a sign at night.
-     · Serif headlines, as on the signs: EB Garamond, standing in
-       for Archer (DOC's actual brand serif, a commercial Hoefler&Co
-       face) — green by day, gold by night.
-     · Dark mode is the sign at night — deep conservation green,
-       not charcoal, not navy. The homepage keeps its own night.
-     · The handbook textures (pp. 35–37), hand-drawn and dealt
-       one per page load, never twice in a row.
-     · Orange retired sitewide (17 Jul 2026) — it read as decoration,
-       not signal. Information blue (Ranginui) now marks "current":
-       nav/TOC active items, list bullets, the H2 dot.
-     · Horizontal rules are contour lines.
-     · Two true details: NZTopo50 sheet BV20 (Arthur's Pass) and
-       Te Waipounamu itself, both on the footer sign.
+   Typefaces (all self-hosted, subset):
+     InterVariable MC    prose
+     InterMC Machine     header, tabs, nav, TOC, labels
+     Geist Mono          code
+     EB Garamond 400/800 display (H1/H2), stand-in for Archer
+     Archivo ExtraBold   sign titles, stand-in for DOC Sign
 
-   Typefaces — Mat's own Inter freezes, plus the sign voice:
-     InterVariable MC  → prose
-     InterMC Machine   → machinery (header, tabs, nav, TOC, labels)
-     Geist Mono        → actual code
-     EB Garamond 400/800 → display (H1/H2) — Archer stand-in, subset,
-                          self-hosted
-     Archivo ExtraBold → sign titles (subset, self-hosted)
-
-   Deliberately NOT borrowed: the kōwhaiwhai. DOC's handbook is
-   explicit that it isn't decoration and its use sits with Kāhui
-   Kaupapa Atawhai. The textures and signage give us plenty.
-
-   Carried over intact: self-hosted fonts, measure/rhythm, view
-   transitions, table scroll fades, focus/selection/scrollbars,
-   CLS guards.
+   Not used on purpose: kōwhaiwhai. The handbook says it is not
+   decoration, and its use sits with Kāhui Kaupapa Atawhai.
    ============================================================ */
 
 
@@ -83,17 +59,10 @@
   font-style: italic;
   font-display: swap;
 }
-/* The display voice: EB Garamond (Georg Duffner / Octavio Pardo,
-   OFL) — swapped in for Crimson Pro (Mat, 17 Jul 2026, supplying
-   the variable font file directly). Crimson Pro's 800 cut had
-   previously won a head-to-head against Aleo and EB Garamond itself
-   for reading like a carved sign headline; this is a deliberate
-   reversal of that call, not a re-litigation of it. Same two-weight
-   pattern as before: an 800 instance for h1/h2/masthead/nav/tabs
-   (weight 450+) and a genuinely lighter 400 instance for the header
-   title. Both instanced from the single variable file (wght axis
-   400–800) via fontTools, subset to latin + latin-ext (macrons for
-   te reo). */
+/* Display voice: EB Garamond (OFL), two static instances from the
+   variable font. The 800 file covers weights 450-900 (h1, h2, nav,
+   tabs). The 400 file covers 100-449 (header title). Subset to
+   latin + latin-ext, so te reo macrons work. */
 @font-face {
   font-family: "EB Garamond";
   src: url("fonts/EBGaramond-800.woff2") format("woff2");
@@ -108,15 +77,9 @@
   font-style: normal;
   font-display: swap;
 }
-/* The carved-sign voice: Archivo ExtraBold (Omnibus-Type, OFL) —
-   the closest free match to DOC Sign, their own proprietary
-   signage face (handbook p27: "DOC Sign is the only font used on
-   signs, and signs are the only place we use DOC Sign" — not
-   licensable, so this stands in for it). Weight picked by
-   rendering WAIKARI RESERVE WALKS at Medium/SemiBold/Bold/
-   ExtraBold/Black and matching stroke-to-counter proportion
-   against three photographed boards — ExtraBold kept the counters
-   open the way the real signs do; Black closed them up. */
+/* Sign voice: Archivo ExtraBold (OFL), the closest free match to
+   DOC Sign (not licensable). ExtraBold keeps the counters open like
+   the real signs; Black closes them up. */
 @font-face {
   font-family: "Archivo Sign";
   src: url("fonts/Archivo-ExtraBold.woff2") format("woff2");
@@ -133,9 +96,8 @@
   /* Display voice: page titles, section heads. Georgia fallback —
      DOC's own substitute for Archer, kept as the last resort. */
   --display-font: "EB Garamond", Georgia, serif;
-  /* Sign voice: the components that are literally painted signs —
-     admonition titles, the MC monogram. Arial fallback — DOC's own
-     substitute font family for their sans (Helvetica Neue). */
+  /* Sign voice: admonition titles, the MC monogram. Arial is DOC's
+     own fallback for Helvetica Neue. */
   --sign-font: "Archivo Sign", Arial, sans-serif;
 
   /* The sign standard, straight off the DOC swatch page (p33):
@@ -147,12 +109,9 @@
 }
 
 
-/* ---------- 1. Palette — LIGHT ("the map sheet")
-   Cream of a Topo50 sheet + snow; ink from the scree.
-   Links = sky cobalt. Accent = information blue (Ranginui) —
-   orange retired sitewide (Mat, 17 Jul 2026: "get rid of the
-   orange; it doesn't fit"). Tussock gold appears only in small
-   true places. */
+/* ---------- 1. Palette: LIGHT ("the map sheet")
+   Topo50 cream paper, scree ink, cobalt links, Ranginui-blue accent.
+   Tussock gold only in small places. */
 
 [data-md-color-scheme="default"] {
   --ink:        #262218;
@@ -197,11 +156,9 @@
 }
 
 
-/* ---------- 1b. Palette — DARK ("the sign at night")
-   Not charcoal, not navy: the deep conservation green of a DOC
-   panel after dark, headlines painted gold, letters cream.
-   Any New Zealander with a torch knows exactly where they are.
-   (The homepage keeps its own night — the photograph.) */
+/* ---------- 1b. Palette: DARK ("the sign at night")
+   Deep conservation green, gold headlines, cream letters.
+   The home page has its own night (the photograph). */
 
 [data-md-color-scheme="slate"] {
   --ink:        #e9e5d6;
@@ -212,9 +169,7 @@
   --hairline:   rgba(233, 229, 214, 0.14);
   --cobalt:     #6fd0bb;   /* Hokianga, lifted until it reads at night */
   --cobalt-dim: #94e2d2;
-  --info-blue:  #5bb8e8;   /* Ranginui, lifted the same way pounamu/cobalt
-                              are — the daylight value read muddy on the
-                              dark green paper */
+  --info-blue:  #5bb8e8;   /* Ranginui, lifted for contrast on dark green */
   --gold:       #ffc51d;   /* true sign gold after dark */
   --pounamu:    #63c19b;
   --head-ink:   #ffc51d;   /* headlines painted gold, as on the signs */
@@ -269,59 +224,26 @@
 
 /* Wider grid so the 7-column WITB table fits (verified at 70rem). */
 .md-grid { max-width: 70rem; }
-/* Shrink every .md-grid instance's max-width by 2 x --post-w
-   (defined further down, with the sign posts) whenever the posts
-   are showing, instead of trying to add margin equal to the post's
-   width. A narrower box under the theme's own margin:0 auto centres
-   itself with exactly half the removed width free on each side,
-   automatically, with no separate arithmetic -- this is what
-   guarantees the post can never overlap the header's logo/tabs or
-   the sidebar/content/TOC.
-
-   Earlier versions tried computing margin directly (max(0.8rem,
-   (100% - grid-max)/2 + post-w)), which only works once the
-   viewport already exceeds the grid's own max-width -- below that,
-   the calc term goes negative and the 0.8rem floor wins outright,
-   silently ignoring --post-w and letting the post overlap real
-   content (confirmed live: at 1600px viewport the post rendered at
-   23px while the margin floored at a flat 16px). Shrinking the max-
-   width instead has no such dead zone: it works identically whether
-   the viewport is above or below the grid's max-width, because
-   auto-centering a smaller box is the browser's own arithmetic, not
-   a hand-written formula that can silently stop applying.
-
-   This also needs to win against the theme's own rule on the same
-   elements: .md-header__inner.md-grid, the tabs' .md-grid, and
-   .md-main__inner.md-grid all carry max-width:1400px (87.5rem at
-   this site's actual 20px root font-size, not the 16px assumed
-   earlier in debugging this -- rem/em math elsewhere in this file
-   should always be checked against the real root size, not the
-   browser default) via a two-class selector, beating a plain
-   one-class .md-grid rule on specificity. Repeating the class here
-   matches that, and calc() reduces from the true 87.5rem instead of
-   this file's separate 70rem value. */
+/* When the sign posts show, shrink every .md-grid max-width by
+   2 x --post-w. The theme's margin: 0 auto then centres the smaller
+   box, so the posts can never overlap the logo, tabs, sidebar,
+   content or TOC.
+   Do not use a calculated margin instead: below the grid max-width
+   it floors at 0.8rem and ignores --post-w.
+   The doubled class matches the theme's own two-class selector
+   (max-width 87.5rem; the root font size here is 20px, not 16px). */
 .md-grid.md-grid {
-  /* min() against 100% minus the post space on both sides: without
-     this, reducing 87.5rem alone does nothing once the viewport is
-     already narrower than 87.5rem (very common -- most laptop and
-     even many desktop widths), because the grid was never actually
-     centred at that width to begin with; it was already flush to
-     the viewport edges, so shrinking its theoretical max-width left
-     it still wider than the viewport and it just kept filling edge
-     to edge, sidebar included, with the post drawn on top of it
-     (confirmed live: at 1450px viewport, post 66px wide, the grid's
-     reduced max-width of 1618px was still wider than the 1450px
-     viewport, so the sidebar sat at x=0, directly under the post). */
+  /* min() against 100% minus the posts: below 87.5rem the grid
+     already fills the viewport, so a smaller max-width alone does
+     nothing and the post draws over the sidebar. */
   max-width: min(calc(87.5rem - 2 * var(--post-w)), calc(100% - 2 * var(--post-w)));
 }
 
 .md-content__inner {
   max-width: 50rem;
-  /* max(): centers on wide screens same as plain auto, but never
-     collapses below the stock theme's own 0.8rem edge gutter once
-     the viewport gets narrower than the measure (auto alone hits 0
-     there — the left margin vanishing on small screens, Mat, 17 Jul
-     2026). */
+  /* max(): centres like auto on wide screens, but keeps the theme's
+     0.8rem gutter when the viewport is narrower than the measure
+     (auto alone goes to 0 there). */
   margin-left: max(0.8rem, calc((100% - 50rem) / 2));
   margin-right: max(0.8rem, calc((100% - 50rem) / 2));
 }
@@ -332,9 +254,9 @@
 }
 
 
-/* ---------- 3. Headings — the sign voice over ink hierarchy.
-   H1 and H2 are set in the slab, like the painted headlines on the
-   signs; everything below stays in Mat's Inter machinery. */
+/* ---------- 3. Headings
+   H1 and H2 in the display serif, like painted sign headlines.
+   Everything below in Inter. */
 
 .md-typeset h1 {
   color: var(--head-ink);
@@ -442,18 +364,10 @@
   mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 12"><path d="M0 8 C 14 3, 26 11, 40 7 S 66 2, 82 7 S 112 11, 126 6 S 136 5, 140 7" fill="none" stroke="black" stroke-width="1.3"/><path d="M8 11 C 24 8, 40 12, 58 10 S 96 7, 118 10" fill="none" stroke="black" stroke-width="0.9" opacity="0.6"/></svg>') center / contain no-repeat;
 }
 
-/* Lede paragraph (homepage) */
-.md-typeset .lede {
-  font-size: 0.98rem;
-  line-height: 1.6;
-  color: var(--md-typeset-color);
-}
 
 
-/* ---------- 5. The machinery: header, tabs, nav, TOC, footer.
-   The header IS the sign now: conservation green band, painted
-   cream and gold, same by day and night — walk up to any page
-   and you know whose track you're on. */
+/* ---------- 5. Header, tabs, nav, TOC, footer.
+   The header is the sign: green band, cream and gold, both schemes. */
 
 .md-header {
   background-color: var(--sign-green);
@@ -467,12 +381,8 @@
   border-top: 1.35rem solid var(--sign-gold);
   padding-top: 0.3rem;
   position: relative;
-  /* The Paihia-style sign panel sits proud of the page on its
-     posts, not flush -- a soft drop shadow plus a thin highlight
-     along the top edge of the gold bar gives it that raised-box
-     look instead of a flat colour fill. The background-image strip
-     is the gold bar casting a faint shadow onto the green just
-     below it -- a cheap bevel without touching the border itself. */
+  /* The sign panel stands proud of the page: a soft drop shadow,
+     plus a faint shadow from the gold bar onto the green below it. */
   box-shadow:
     0 0.35rem 0.9rem rgba(0, 0, 0, 0.35),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
@@ -484,45 +394,19 @@
     0 0.35rem 0.9rem rgba(0, 0, 0, 0.35),
     inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
 }
-/* The sign posts: two darker green timber pillars framing the full
-   page, left and right, like the wooden posts either side of a
-   real DOC sign (the Paihia trailhead sign Mat referenced). Fixed
-   to the viewport so they run the entire page height, including
-   behind the header and tabs, and stay put on scroll instead of
-   scrolling away with the banner. The theme sets .md-header to
-   z-index:4 (relative), which otherwise paints over anything lower
-   stacked behind it -- the posts need to beat that to reach the
-   very top.
+/* The sign posts: two green timber posts, fixed to the viewport
+   left and right, full height. z-index must beat .md-header (4).
 
-   Sizing: earlier versions tried to fit the post into whatever
-   margin happened to exist outside the content grid, guessed at a
-   breakpoint, or hid the post outright below it -- all three broke
-   at some width, either overlapping the sidebar or vanishing with
-   an abrupt, awkward cutoff. The actual fix is --post-w: one width,
-   computed with clamp() so it shrinks smoothly instead of snapping
-   on/off, shared by both the post's own width AND .md-grid's inset
-   margin (below) so the two are ALWAYS in sync by construction --
-   the post can never overlap the grid's content because they're
-   sized from the same number, not two separately-tuned ones. Floors
-   at 0 below the tabs/drawer breakpoint, where the header itself
-   goes edge-to-edge and the hamburger drawer needs that space back.
+   Width: --post-w, one clamp() value that sets both the post width
+   and the .md-grid inset, so the two always agree. It is 0 below
+   the tabs breakpoint, where the drawer needs the space.
 
-   Wood grain: the pattern is built with SVG's own <pattern> element
-   (not CSS background-size/repeat-y math on a plain image) so the
-   browser handles the infinite vertical tile natively -- an earlier
-   attempt using repeat-y against a plain SVG image visibly stopped
-   partway down the page, because the two systems (CSS background
-   tiling vs. the SVG's own intrinsic size) didn't agree past the
-   first tile. Each grain line's start and end x-coordinate match,
-   so the pattern has no seam where one tile meets the next. Fourteen
-   of the fifteen lines are black at varying opacity; one is a paler
-   highlight line -- Mat flagged that single line as reading like a
-   stray white-grey hair against the green, so it's a warm honey-gold
-   (#c98a3a) at low opacity instead of the original pale cream
-   (#ffe7b4), thinner too (0.9 vs 1.3). An earlier attempt at this
-   feedback mistakenly recoloured ALL FIFTEEN lines from black to
-   brown, which was not what was asked -- only touch the one pale
-   line if this needs revisiting again. */
+   Wood grain: an SVG <pattern> tiles natively. Do not use CSS
+   repeat-y on a plain SVG image: it stops partway down the page.
+   Each grain line starts and ends at the same x, so there is no seam.
+   14 lines are black at low opacity. 1 line is a thin honey-gold
+   highlight (#c98a3a). If the grain needs a change, change only
+   that line. */
 :root {
   --post-w: clamp(0rem, (100vw - 76.1875em) * 0.3, 3.3rem);
   --timber-grain: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='240'><defs><pattern id='g' x='0' y='0' width='80' height='240' patternUnits='userSpaceOnUse'><path d='M2.2 0L0.8 20L1.6 40L3.8 60L5.2 80L4.4 100L2.2 120L0.8 140L1.6 160L3.8 180L5.2 200L4.4 220L2.2 240' stroke='black' stroke-width='0.8' fill='none' opacity='0.27'/><path d='M6.9 0L6.2 20L6.2 40L6.7 60L7.7 80L8.8 100L9.9 120L10.6 140L10.7 160L10.1 180L9.2 200L8.0 220L6.9 240' stroke='black' stroke-width='0.5' fill='none' opacity='0.24'/><path d='M14.6 0L16.5 20L15.8 40L13.1 60L11.1 80L11.9 100L14.6 120L16.5 140L15.8 160L13.1 180L11.1 200L11.9 220L14.6 240' stroke='black' stroke-width='1.3' fill='none' opacity='0.38'/><path d='M17.1 0L16.5 20L16.2 40L16.1 60L16.4 80L16.9 100L17.5 120L18.1 140L18.5 160L18.5 180L18.3 200L17.7 220L17.1 240' stroke='black' stroke-width='0.4' fill='none' opacity='0.38'/><path d='M21.6 0L20.9 20L20.7 40L21.0 60L21.8 80L22.7 100L23.7 120L24.4 140L24.6 160L24.3 180L23.5 200L22.6 220L21.6 240' stroke='black' stroke-width='0.9' fill='none' opacity='0.35'/><path d='M29.9 0L29.4 20L28.4 40L27.2 60L26.2 80L25.5 100L25.4 120L25.9 140L26.9 160L28.0 180L29.1 200L29.8 220L29.9 240' stroke='black' stroke-width='1.0' fill='none' opacity='0.28'/><path d='M30.1 0L30.9 20L32.3 40L32.9 60L32.1 80L30.7 100L30.1 120L30.9 140L32.3 160L32.9 180L32.1 200L30.7 220L30.1 240' stroke='black' stroke-width='0.5' fill='none' opacity='0.24'/><path d='M37.3 0L37.2 20L36.5 40L35.2 60L33.7 80L32.5 100L31.9 120L31.9 140L32.7 160L33.9 180L35.4 200L36.6 220L37.3 240' stroke='black' stroke-width='0.8' fill='none' opacity='0.32'/><path d='M35.2 0L36.9 20L39.5 40L40.4 60L38.7 80L36.1 100L35.2 120L36.9 140L39.5 160L40.4 180L38.7 200L36.1 220L35.2 240' stroke='black' stroke-width='0.7' fill='none' opacity='0.22'/><path d='M44.5 0L45.3 20L45.2 40L44.2 60L42.7 80L41.0 100L39.5 120L38.7 140L38.8 160L39.8 180L41.3 200L43.1 220L44.5 240' stroke='black' stroke-width='0.4' fill='none' opacity='0.35'/><path d='M47.0 0L46.2 20L45.6 40L45.4 60L45.7 80L46.3 100L47.1 120L47.9 140L48.5 160L48.7 180L48.4 200L47.8 220L47.0 240' stroke='black' stroke-width='0.8' fill='none' opacity='0.32'/><path d='M52.1 0L53.2 20L54.2 40L53.9 60L52.8 80L51.9 100L52.1 120L53.2 140L54.2 160L53.9 180L52.8 200L51.9 220L52.1 240' stroke='%23c98a3a' stroke-width='0.9' fill='none' opacity='0.14'/><path d='M57.8 0L56.8 20L56.4 40L56.7 60L57.6 80L58.9 100L60.2 120L61.2 140L61.6 160L61.3 180L60.4 200L59.1 220L57.8 240' stroke='black' stroke-width='1.3' fill='none' opacity='0.29'/><path d='M66.2 0L65.7 20L64.8 40L63.8 60L62.9 80L62.4 100L62.4 120L63.0 140L63.9 160L64.9 180L65.7 200L66.2 220L66.2 240' stroke='black' stroke-width='0.5' fill='none' opacity='0.39'/><path d='M66.0 0L65.4 20L65.4 40L65.9 60L66.8 80L67.9 100L68.8 120L69.3 140L69.4 160L68.8 180L67.9 200L66.9 220L66.0 240' stroke='black' stroke-width='1.3' fill='none' opacity='0.37'/><path d='M74.3 0L74.6 20L74.4 40L73.9 60L73.1 80L72.3 100L71.6 120L71.4 140L71.5 160L72.1 180L72.8 200L73.7 220L74.3 240' stroke='black' stroke-width='1.1' fill='none' opacity='0.27'/></pattern></defs><rect width='100%25' height='100%25' fill='url(%23g)'/></svg>");
@@ -554,10 +438,8 @@ body:has(.masthead)::before,
 body:has(.masthead)::after,
 body.has-masthead::before,
 body.has-masthead::after { display: none; }
-/* Below the tabs/drawer breakpoint, --post-w has already clamped to
-   0 (see the :root rule above), so the posts are invisible there
-   without needing a separate display:none -- one definition, no
-   second number to keep in sync with the first. */
+/* Below the tabs breakpoint --post-w is 0, so the posts need no
+   separate display: none. */
 .md-header__topic,
 .md-header__topic span {
   font-family: var(--display-font);
@@ -572,15 +454,10 @@ body.has-masthead::after { display: none; }
 }
 .md-header__topic:first-child { font-weight: 700; }
 
-/* The MC mark: a plain shield monogram. Deliberately NOT the tohu —
-   no wave, no fern, no white band, different colourway and
-   silhouette. A crest, not their crest. White outline only, no
-   fill, letters white too -- no blue anywhere (Mat's direction,
-   superseding the earlier cream-fill/blue-letters version). The
-   outline is a separate SVG background image using the exact same
-   path as before, drawn with fill:none/stroke:white instead of
-   clip-path -- clip-path only clips a filled box, it can't produce
-   a stroke-only outline of an arbitrary path on its own. */
+/* The MC mark: a plain shield monogram, white outline, white
+   letters. Deliberately not the DOC tohu (no wave, no fern, no white
+   band, different shape). The outline is an SVG background with
+   stroke only: clip-path cannot draw a stroke. */
 .md-header__button.md-logo svg { display: none; }
 .md-header__button.md-logo::before {
   content: "MC";
@@ -591,9 +468,8 @@ body.has-masthead::after { display: none; }
   height: 1.6rem;
   padding-bottom: 0.22rem;
   box-sizing: border-box;
-  /* Switched from Archivo to the site's own machinery voice, weight
-     200 (Mat). InterMC Machine is a variable font (100-900) so this
-     weight renders as an actual thin cut, not a fallback. */
+  /* InterMC Machine is variable (100-900), so weight 200 is a
+     real thin cut. */
   font-family: "InterMC Machine", "Inter";
   font-size: 0.6rem;
   font-weight: 300;
@@ -605,19 +481,14 @@ body.has-masthead::after { display: none; }
   background-repeat: no-repeat;
   background-position: center;
   background-size: 100% 100%;
-  /* Traced against the actual DOC shield (doc.govt.nz/about-us/our-
-     role/our-logo, and the reference image Mat sent 17 Jul 2026):
-     flat top with a modest corner radius, straight sides for the
-     top ~58% of the height, then a single smooth cubic taper —
-     narrower and more pointed than the first attempt at this, which
-     bulged into something closer to a stadium/pill shape — down to
-     a bottom tip with just enough rounding to keep it soft. */
+  /* Shape traced from the DOC shield: flat top with a small corner
+     radius, straight sides for the top 58%, then one smooth cubic
+     taper to a softly rounded tip. */
 }
 
 /* Tabs: cream on the green band, Normal Case, gold underline when
-   active. The sign's gold bar sits above the whole header+tabs
-   band (see .md-header below) — the real DOC sign has the gold
-   strip on top of the green panel, not underneath it. */
+   active. The gold bar sits on top of the header + tabs band, as on
+   a real DOC sign. */
 .md-tabs {
   background-color: var(--sign-green);
   color: rgba(240, 237, 224, 0.75);
@@ -639,27 +510,20 @@ body.has-masthead::after { display: none; }
 .md-tabs__link:hover { color: #ffffff; }
 /* Selected: text goes white, the gold indicator stays gold — the
    colour switch alone marks "current", no doubling up. */
-.md-tabs__item--active .md-tabs__link,
-.md-tabs__link--active {
+.md-tabs__item--active .md-tabs__link {
   color: #ffffff;
   box-shadow: 0 2px 0 0 var(--sign-gold);
 }
-/* The theme also draws its own bold border-bottom on the active
-   item (var(--md-default-fg-color), full brightness) — redundant
-   with the gold underline above and reads as a second, competing
-   highlight. Kill it so the active tab differs only by colour +
-   the one gold line, same as every inactive tab's hairline. */
+/* The theme draws its own bright border-bottom on the active tab.
+   Remove it, so the gold line is the only marker. */
 .md-tabs__item--active {
   border-bottom-color: transparent;
 }
 /* Tabs hidden on small screens: the header still carries the top
    gold bar via .md-header below, so no extra rule is needed here. */
 
-/* The mobile drawer — same sign, folded up. Stock theme colours it
-   as a plain paper card; this makes it the green panel with a gold
-   edge, matching the header/tabs it stands in for below the tabs
-   breakpoint (Mat, 17 Jul 2026: "the mobile menu needs to be better
-   coloured up"). */
+/* The mobile drawer: the green panel with a gold edge, matching the
+   header and tabs it replaces below the tabs breakpoint. */
 @media screen and (max-width: 76.1875em) {
   .md-sidebar--primary {
     background-color: var(--sign-green);
@@ -671,11 +535,8 @@ body.has-masthead::after { display: none; }
   }
   .md-sidebar--primary .md-nav__title[for="__drawer"] .md-logo,
   .md-sidebar--primary .md-nav__title[for="__drawer"] .md-logo::before {
-    /* This drawer title-bar icon is a different element to the
-       header's shield mark (.md-header__button.md-logo) -- it's the
-       theme's own default logo icon, not the "MC" shield, so it has
-       no shape/content to outline. Forced white/no-fill to match
-       the "no blue anywhere" direction, same as the real shield. */
+    /* This drawer icon is the theme's default logo, not the MC shield.
+       White, no fill, to match the shield. */
     color: #ffffff;
     fill: #ffffff;
     background-color: transparent;
@@ -698,28 +559,23 @@ body.has-masthead::after { display: none; }
   .md-overlay { background-color: rgba(13, 20, 15, 0.5); }
 }
 
-/* Sidebars: mono machinery, muted until it matters — except the
-   left-hand primary nav (the site's own pages, including its
-   mirror in the mobile drawer), which reads in the display serif
-   at a slightly larger size, per Mat's direction. The right-hand
-   TOC stays mono. */
+/* Sidebars: mono and muted. The left nav (also in the mobile
+   drawer) uses the display serif, a little larger. The right TOC
+   stays mono. */
 .md-nav { font-size: 0.62rem; }
 .md-nav__link {
   font-family: var(--md-code-font), monospace;
   letter-spacing: 0.01em;
   transition: color 0.15s ease, opacity 0.15s ease;
 }
-/* font-size lives on the LINKS, not the .md-nav--primary container:
-   the theme nests a fresh .md-nav (no --primary class) for every
-   expanded sub-section, and that generic selector above matches it
-   at equal specificity to .md-nav--primary — so a container-level
-   override only ever reached the top-level items and every expanded
-   sub-list quietly fell back to 0.62rem. Two classes here outranks
-   the generic one-class rule regardless of nesting depth. */
+/* font-size goes on the LINKS, not on .md-nav--primary. The theme
+   nests a plain .md-nav for each open sub-section, which matches the
+   generic rule above at equal specificity. Two classes here win at
+   any depth. */
 .md-nav--primary .md-nav__link {
   font-family: var(--display-font);
   font-weight: 600;
-  font-size: 0.75rem;  /* halved from 1.5rem, too big at the sub-page level (Mat) */
+  font-size: 0.75rem;  /* sub-pages: 0.75rem (1.5rem was too big) */
   letter-spacing: 0;
 }
 .md-nav__title {
@@ -738,32 +594,15 @@ body.has-masthead::after { display: none; }
 }
 
 /* Search: a quiet recess in the sign panel, mono.
-   NOTE (17 Jul 2026): this build's search launcher is a single
-   <button class="md-search__button"> — not the classic
-   .md-search__form/__input pair those rules below were written
-   for (kept harmlessly in case a template swap brings them back).
-   The stock button sets color: var(--md-default-fg-color), which
-   is dark ink in light mode — invisible on the green header. */
-.md-search__form {
-  background-color: rgba(240, 237, 224, 0.12);
-  border: 1px solid rgba(240, 237, 224, 0.22);
-  border-radius: 0.35rem;
-  box-shadow: none;
-}
-.md-search__form:hover {
-  background-color: rgba(240, 237, 224, 0.16);
-  border-color: rgba(240, 237, 224, 0.4);
-}
+   The launcher is <button class="md-search__button">. The theme sets
+   its colour to var(--md-default-fg-color), dark ink in light mode,
+   which is invisible on the green header. */
 .md-search__input {
   font-family: var(--md-code-font), monospace;
   font-size: 0.68rem;
   color: var(--sign-cream);
 }
 .md-search__input::placeholder { color: rgba(240, 237, 224, 0.55); }
-[data-md-toggle="search"]:checked ~ .md-header .md-search__form {
-  background-color: var(--paper);
-  border-color: var(--hairline);
-}
 [data-md-toggle="search"]:checked ~ .md-header .md-search__input {
   color: var(--ink);
 }
@@ -782,21 +621,15 @@ body.has-masthead::after { display: none; }
   background-color: rgba(240, 237, 224, 0.22);
   color: var(--sign-gold);
 }
-/* The magnifying glass itself is a separate ::before painted with a
-   CSS mask, coloured via background-color: var(--md-default-fg-color)
-   in the theme's own CSS — NOT currentColor, so the .md-search__button
-   colour rules above never reached it. That variable is dark ink in
-   light mode, so the icon rendered dark on the green header (worst on
-   the homepage's near-black bar, but true everywhere the header is
-   the sign). Overridden directly here instead. */
+/* The magnifying glass is a ::before with a CSS mask, coloured by
+   background-color: var(--md-default-fg-color), not currentColor.
+   The button colour rules above do not reach it, so set it here. */
 .md-header .md-search__button::before { background-color: var(--sign-cream); }
 .md-header .md-search__button:hover::before,
 .md-header .md-search__button:focus::before { background-color: var(--sign-gold); }
 
-/* Footer: the sign at the end of the track — DOC green panel under
-   a gold bar, in both schemes, with the one true coordinate on it.
-   Te Waipounamu itself stands quietly at the right of the panel:
-   the one place the map keeps its shape. */
+/* Footer: the sign at the end of the track. Green panel, gold bar,
+   both schemes, with the Te Waipounamu outline at the right. */
 .md-footer { border-top: none; }
 .md-footer-meta {
   background-color: var(--sign-green);
@@ -806,8 +639,7 @@ body.has-masthead::after { display: none; }
   background-position: right 1.4rem center;
   background-size: auto 150%;
 }
-.md-copyright,
-.md-copyright__highlight {
+.md-copyright {
   font-family: var(--md-code-font), monospace;
   font-size: 0.58rem;
   letter-spacing: 0.03em;
@@ -825,18 +657,6 @@ body.has-masthead::after { display: none; }
 .md-footer-meta.md-typeset a { color: rgba(240, 237, 224, 0.85); }
 .md-footer-meta.md-typeset a:hover { color: var(--sign-gold); }
 
-/* Back-to-top pill: a little sign pointing up the track */
-.md-top {
-  background-color: var(--sign-green);
-  color: var(--sign-cream);
-  border: none;
-  border-top: 3px solid var(--sign-gold);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-}
-.md-top:hover {
-  background-color: var(--sign-green);
-  color: var(--sign-gold);
-}
 
 
 /* ---------- 6. Code, tables, images */
@@ -918,8 +738,7 @@ code, kbd, pre {
 .md-typeset img { height: auto; }   /* CLS guard */
 
 /* Figures: mono caption, like a map margin note */
-.md-typeset figcaption,
-.md-typeset .img-caption {
+.md-typeset figcaption {
   font-family: var(--md-code-font), monospace;
   font-size: 0.6rem;
   letter-spacing: 0.04em;
@@ -930,13 +749,10 @@ code, kbd, pre {
 }
 
 
-/* ---------- 6b. Admonitions — the whole sign this time (handbook
-   pp. 38–41). The entire panel is conservation green under the gold
-   bar: gold serif headline, cream painted letters, and the type's
-   pictogram sitting in a Ranginui-blue chip — exactly the grammar
-   of "Short Loop Track 🚶" on an orientation panel. The caution set
-   swaps the blue chip for the yellow alert diamond. Solid in both
-   schemes: a sign is a sign at night. */
+/* ---------- 6b. Admonitions: whole signs (handbook pp. 38-41).
+   Green panel under the gold bar, gold serif title, cream text, the
+   pictogram in a Ranginui-blue chip. The caution set uses the yellow
+   alert diamond. Same in both schemes. */
 
 .md-typeset :is(.admonition, details) {
   border: none;
@@ -966,9 +782,8 @@ code, kbd, pre {
 
 .md-typeset :is(.admonition-title, summary) {
   position: relative;
-  /* One shorthand: the pictogram chip (white icon on Ranginui blue)
-     painted as a background layer, everything else transparent so
-     the green panel shows through */
+  /* One shorthand: the pictogram chip is a background layer, the
+     rest is transparent so the green shows through. */
   background: linear-gradient(var(--picto-blue), var(--picto-blue))
               0.55rem 50% / 1.2rem 1.2rem no-repeat transparent !important;
   color: var(--sign-gold) !important;
@@ -1017,35 +832,24 @@ code, kbd, pre {
 }
 
 
-/* ---------- 7. Homepage — the territory, cover to cover
-   Primary scope: body.has-masthead, a class added by a tiny inline
-   script the instant the masthead markup is parsed (see docs/index.md).
-   :has(.masthead) is kept alongside it for zero-JS visitors, but the
-   class is what the layout actually depends on now — :has() support
-   turned out to be inconsistent in the wild, and losing it silently
-   left the sidebars visible and the photo boxed into the content
-   column (the "blue/white strip" bug, 16 Jul 2026). */
+/* ---------- 7. Home page
+   Scope: body.has-masthead, set by an inline script in docs/index.md
+   as soon as the masthead is parsed. :has(.masthead) stays for
+   no-JS visitors, but the layout depends on the class, because
+   :has() support is not reliable everywhere. */
 
 body:has(.masthead), body.has-masthead { overflow-x: clip; }
-/* Desktop only: .md-sidebar is also the class on the off-canvas
-   drawer used for the mobile menu (.md-sidebar--primary), so hiding
-   it unqualified took the hamburger's drawer out with it below the
-   tabs breakpoint — tapping menu on a narrow homepage opened the
-   dimming overlay onto nothing, reading as a dead blank screen (Mat,
-   17 Jul 2026). Scoped to desktop width so the homepage gets the
-   same mobile drawer as every other page. */
+/* Desktop only: .md-sidebar is also the class of the mobile drawer
+   (.md-sidebar--primary). Hidden at all widths, it takes the drawer
+   with it, and the menu button opens onto a blank screen. */
 @media screen and (min-width: 76.25em) {
   .md-main:has(.masthead) .md-sidebar,
   body.has-masthead .md-sidebar { display: none; }
 }
-/* The TOC sidebar (secondary) has no reason to exist on the homepage
-   at any width — but the stock theme only takes it off-canvas below
-   59.984375em, while tabs (and the tabs breakpoint this file keys
-   off of) disappear below 76.234375em. In that gap it sat sticky at
-   its full 12.1rem, widening the row and breaking the 100vw cover
-   math — a blank strip down the right edge the instant the layout
-   crossed into the mobile/hamburger range (Mat, 17 Jul 2026). Hidden
-   unconditionally so there's no tweener zone left for it to hide in. */
+/* The TOC sidebar is hidden at all widths on the home page. The
+   theme moves it off-canvas only below 59.984375em, but the tabs go
+   below 76.234375em. Between the two it widens the row and leaves a
+   blank strip at the right of the cover. */
 .md-main:has(.masthead) .md-sidebar--secondary,
 body.has-masthead .md-sidebar--secondary { display: none; }
 .md-main:has(.masthead) .md-content__button,
@@ -1056,12 +860,9 @@ body.has-masthead :is(.md-main__inner, .md-content__inner) {
   padding: 0;
 }
 /* Every ancestor must span the full viewport, or the 50%-anchored
-   full-bleed drifts left and strands a photo-less strip on the right.
-   Measured live (16 Jul 2026): .md-main__inner kept its 70rem
-   max-width — with the auto margins zeroed above it pinned LEFT,
-   shifting the anchor ~67px; and the root's reserved scrollbar
-   gutter added another 15px of bare page background at the edge.
-   The cover doesn't scroll, so the gutter can simply go. */
+   full bleed moves left and leaves a strip on the right.
+   .md-main__inner loses its max-width, and the scrollbar gutter goes
+   (the cover does not scroll). */
 body:has(.masthead) :is(.md-main__inner, .md-content__inner),
 body.has-masthead :is(.md-main__inner, .md-content__inner) { max-width: none; }
 html:has(.masthead) { scrollbar-gutter: auto; }
@@ -1070,9 +871,8 @@ body.has-masthead .md-content__inner::before { display: none; }
 body:has(.masthead) .md-footer,
 body.has-masthead .md-footer { display: none; }
 
-/* The bars become glass over the photograph — no sign band, no
-   gold bar; the cover is the territory, not a sign. (Posts are
-   suppressed separately, up in the body::before/::after rule.) */
+/* On the cover the bars are glass over the photograph: no sign band,
+   no gold bar. (The posts are hidden in the body::before/::after rule.) */
 body:has(.masthead) .md-header,
 body.has-masthead .md-header {
   background-color: rgba(10, 12, 24, 0.10);
@@ -1098,29 +898,18 @@ body.has-masthead .md-tabs__link { color: var(--sign-gold); }
 body:has(.masthead) .md-tabs__link:hover,
 body.has-masthead .md-tabs__link:hover { color: #ffffff; }
 body:has(.masthead) .md-tabs__item--active .md-tabs__link,
-body:has(.masthead) .md-tabs__link--active,
-body.has-masthead .md-tabs__item--active .md-tabs__link,
-body.has-masthead .md-tabs__link--active { color: #ffffff; }
-body:has(.masthead) .md-search__form,
-body.has-masthead .md-search__form {
-  background-color: rgba(242, 244, 250, 0.14);
-  border-color: rgba(242, 244, 250, 0.25);
-}
+body.has-masthead .md-tabs__item--active .md-tabs__link { color: #ffffff; }
 body:has(.masthead) .md-search__input,
 body.has-masthead .md-search__input { color: #f2f4fa; }
 body:has(.masthead) .md-search__input::placeholder,
 body.has-masthead .md-search__input::placeholder { color: rgba(242, 244, 250, 0.6); }
 
-/* Light mode only, homepage only: the top bar is the sign, not
-   glass. In daylight the photograph carries its own brightness and
-   a translucent bar read as washed-out; dark mode's glass-over-
-   night-sky stays as is. Mat picked a darker, near-black green for
-   this one bar specifically — not the site-wide --sign-green, so
-   it's kept as its own token rather than touching that variable. */
+/* Light mode, home page only: the top bar is solid, not glass (glass
+   looked washed out on the bright photo). It uses its own near-black
+   green token, not --sign-green. */
 :root {
-  /* Confirmed by Mat: the same tone as the dark-scheme page
-     background (--paper in [data-md-color-scheme="slate"]),
-     not a new colour of its own. */
+  /* The same tone as the dark-scheme page background (--paper in
+     [data-md-color-scheme="slate"]), not a new colour. */
   --home-bar-green: #0d211b;
 }
 body[data-md-color-scheme="default"]:has(.masthead) .md-header,
@@ -1130,10 +919,8 @@ body[data-md-color-scheme="default"].has-masthead .md-header {
 }
 body[data-md-color-scheme="default"]:has(.masthead) .md-header,
 body[data-md-color-scheme="default"].has-masthead .md-header {
-  /* No gold bar on the homepage — Mat's call: the cover reads as
-     busy with it, and the rest of the site already carries the
-     sign motif. border-top:none matches dark mode, which never had
-     a border here either (both schemes use box-shadow-free glass). */
+  /* No gold bar on the home page. border-top: none matches dark
+     mode. */
   border-top: none;
   box-shadow: none;
 }
@@ -1148,11 +935,8 @@ body[data-md-color-scheme="default"].has-masthead .md-tabs__link { color: var(--
 body[data-md-color-scheme="default"]:has(.masthead) .md-tabs__link:hover,
 body[data-md-color-scheme="default"].has-masthead .md-tabs__link:hover { color: #ffffff; }
 body[data-md-color-scheme="default"]:has(.masthead) .md-tabs__item--active .md-tabs__link,
-body[data-md-color-scheme="default"]:has(.masthead) .md-tabs__link--active,
-body[data-md-color-scheme="default"].has-masthead .md-tabs__item--active .md-tabs__link,
-body[data-md-color-scheme="default"].has-masthead .md-tabs__link--active { color: #ffffff; }
-/* The magnifying glass, made properly white (it was reading as a
-   dull cream against the darker green and got lost) */
+body[data-md-color-scheme="default"].has-masthead .md-tabs__item--active .md-tabs__link { color: #ffffff; }
+/* The magnifying glass in white (cream got lost on the darker green) */
 body[data-md-color-scheme="default"]:has(.masthead) label[for="__search"],
 body[data-md-color-scheme="default"].has-masthead label[for="__search"] {
   color: #ffffff;
@@ -1200,12 +984,9 @@ body.has-masthead .masthead {
   pointer-events: none;
 }
 
-/* The night sky, above the fade line. A tight band across the top
-   third only — stars can never touch the ranges. Te Punga o
-   Tama-rereti among a faint field: γ head, δ high arm, β low arm,
-   α brightest at the foot — four, as on the flag — with the two
-   Pointers (Hadar, Rigel Kent) below, aiming at the Cross.
-   Invisible by day. */
+/* The night sky, top third only, so no star touches the ranges.
+   Te Punga o Tama-rereti (four stars, as on the flag) and the two
+   Pointers below it. Hidden by day. */
 .masthead::before {
   content: "";
   position: absolute;
@@ -1223,8 +1004,7 @@ body.has-masthead .masthead {
 }
 [data-md-color-scheme="slate"] .masthead::before { opacity: 0.62; }
 
-/* Dusk grade: the same land, the light nearly gone — a touch
-   darker again (16 Jul 2026), so the stars carry the sky */
+/* Dusk grade: the same land, light nearly gone, so the stars carry the sky */
 [data-md-color-scheme="slate"] .masthead img {
   filter: brightness(0.47) saturate(0.63) contrast(0.98);
 }
@@ -1234,25 +1014,6 @@ body.has-masthead .masthead {
     linear-gradient(0deg, rgba(11, 21, 34, 0.52), rgba(11, 21, 34, 0) 30%);
 }
 
-/* The greeting, set in the sky (clear of the glass bars) */
-.masthead-inner {
-  position: absolute;
-  top: clamp(7rem, 22vh, 12rem);
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(90vw, 46rem);
-  z-index: 1;
-}
-.mh-kicker {
-  font-family: var(--md-code-font), monospace;
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: lowercase;
-  color: #ecd9a8;
-  margin: 0 0 0.9em;
-  text-shadow: 0 1px 8px rgba(7, 14, 30, 0.5);
-}
 .masthead h1 {
   font-family: var(--display-font);
   font-size: clamp(2.4rem, 1.6rem + 4.5vw, 4.1rem);
@@ -1262,10 +1023,8 @@ body.has-masthead .masthead {
   margin: 0;
   text-shadow: 0 2px 18px rgba(7, 14, 30, 0.45);
 }
-/* Cream by day, gold by night — no painted full stop (retired, a
-   holdover from an earlier design pass that didn't earn its keep). */
-/* Tēnā Koutou in DOC gold, both schemes (Mat, 17 Jul 2026) — was
-   cream in light mode, gold only at night. */
+/* No painted full stop after the masthead title. */
+/* Tēnā Koutou in DOC gold, both schemes. */
 .masthead h1 { color: var(--sign-gold); }
 
 /* ---------- 8. Selection, focus, scrollbars */
@@ -1315,14 +1074,12 @@ html.vt-theme .md-header { view-transition-name: none; }
   .md-typeset a,
   .md-typeset .headerlink,
   .md-tabs__link,
-  .md-nav__link,
-  .garden-index a,
-  .garden-index .gi-marker { transition: none; }
+  .md-nav__link { transition: none; }
 }
 
 /* ----------------------------------------------------------------
-   23 Nov 2026: homepage photo in <picture> (WebP first), AI Blog
-   post details and list page, footer links.
+   Home page photo in <picture> (WebP first), AI Blog post details and
+   list page, footer links.
    ---------------------------------------------------------------- */
 .masthead picture { display: block; width: 100%; height: 100%; }
 
@@ -1356,25 +1113,22 @@ html.vt-theme .md-header { view-transition-name: none; }
 .md-typeset .mc-post-list__desc { margin: 0; color: var(--md-default-fg-color--light); }
 .md-typeset .mc-post-feed { font-size: 0.7rem; }
 
-/* Footer: every link on the green sign reads cream, gold on hover.
-   The theme sets footer links to dark ink with
-   "html .md-footer-meta.md-typeset a:not(:focus, :hover)", which
-   outranked the cream rule above, so "Zensical" was dark on green. */
+/* Footer links: cream, gold on hover. The theme's selector
+   "html .md-footer-meta.md-typeset a:not(:focus, :hover)" outranks
+   the rule above, so match it here. */
 html body .md-footer-meta.md-typeset a:not(:focus, :hover) { color: var(--sign-cream); }
 html body .md-footer-meta.md-typeset a:is(:focus, :hover) { color: var(--sign-gold); }
 .md-footer-meta .md-social__link svg { fill: currentColor; }
-/* The footer sign ran under the timber posts: "nztopo50" and the
-   last footer icon were hidden behind them. Keep its content (and the
-   island outline) between the posts. --post-w is 0 on narrow screens. */
+/* Keep the footer content (and the island outline) between the
+   posts. --post-w is 0 on narrow screens. */
 @property --post-w-px {
   syntax: "<length>";
   inherits: true;
   initial-value: 0px;
 }
-/* --post-w uses em, so it changes with font size. Resolve it once on
-   body (the posts' own font size) and pass the result down as a
-   fixed length; the footer's larger font made var(--post-w) come
-   out as 0 there. */
+/* --post-w is in em, so it changes with font size. Resolve it once
+   on body and pass the length down; the footer's larger font made
+   var(--post-w) resolve to 0 there. */
 body { --post-w-px: var(--post-w); }
 .md-footer-meta {
   padding-inline: var(--post-w-px);
@@ -1382,20 +1136,16 @@ body { --post-w-px: var(--post-w); }
 }
 
 /* ================================================================
-   10-12 (23 Nov 2026): DOC track-sign design
+   10-12: DOC track sign on the home page
    ================================================================ */
 
-/* ---------- 10. Homepage: a DOC trailhead sign standing in the photo ----------
-   Modelled on real DOC track signs (Roys Peak Track carpark and summit,
-   Backofbeyond, Queen Charlotte): a wide, low green board with the gold
-   bar along its top edge, fixed between two square green posts that
-   stand a little proud of it. Small org line top left; each row has a
-   blue pictogram chip, the destination in gold serif, an arrow and a
-   count; a symbol row runs along the bottom. An off-site link gets a
-   small sign on its own round timber pole (like the track-fee sign at
-   the Roys Peak stile). Day: lit from the upper left, like the photo.
-   Night: the whole cover goes dark and a hand-held torch picks out
-   the sign (see .mc-night below). */
+/* ---------- 10. Home page: a DOC trailhead sign in the photo ----------
+   Modelled on real DOC track signs (Roys Peak Track and others): a
+   wide, low green board with a gold top bar between two square green
+   posts. Each row: blue pictogram chip, gold serif destination, arrow,
+   count. An off-site link gets its own small sign on a round pole.
+   Day: lit from the upper left, like the photo. Night: the cover goes
+   dark and a torch picks out the sign (see .mc-night). */
 .mc-sign, .mc-stick, .mc-night { display: none; }
 body.has-masthead .md-main { position: relative; }
 body.has-masthead {
@@ -1582,10 +1332,9 @@ body.has-masthead { --sign-w: min(25.5rem, calc(100vw - 2rem)); }
 .mc-pin--photo .mc-pin__label { right: 0.5rem; text-align: right; }
 .mc-pin--home .mc-pin__label { left: 50%; top: 0.45rem; transform: translateX(-62%); text-align: center; }
 
-/* ---- The off-site link: a tall, narrow sign fixed to the front of
-   one round timber pole, like the track-fee sign at the Roys Peak
-   stile. The pole stands above the panel and runs down into the
-   tussock. ---- */
+/* ---- The off-site link: a tall, narrow sign on the front of one
+   round timber pole. The pole stands above the panel and runs down
+   into the tussock. ---- */
 body.has-masthead .mc-stick {
   display: block;
   position: absolute;
@@ -1632,7 +1381,6 @@ body.has-masthead .mc-stick {
   font-size: 0.95rem; line-height: 1.05;
   color: var(--sign-gold);
 }
-.mc-stick__arrow { font-family: var(--display-font); font-weight: 800; font-size: 1rem; line-height: 1; color: var(--sign-gold); }
 .mc-stick__time {
   font-family: var(--display-font); font-weight: 600; font-style: italic;
   font-size: 0.6rem; line-height: 1.1;
@@ -1655,24 +1403,17 @@ body[data-md-color-scheme="default"].has-masthead .md-header {
 }
 
 /* The signs sit above the night layer in both schemes, with the same
-   filter lists, so a day/night switch never restacks or re-rasters
-   them (that was the "twitch"). */
+   filter lists, so a day/night switch does not restack or re-raster
+   them (no twitch). */
 body.has-masthead .mc-sign { z-index: 4; will-change: transform; }
 .mc-sign__post { filter: brightness(1); }
 
-/* ---- Night: the land goes dark and a hand-held torch lands on the
-   sign ----
-   Three things make the beam read as light falling on the sign, not a
-   filter over it:
-   1. On the board, posts and stick sign, a .mc-lamp layer sits inside
-      each element, so it turns and foreshortens with the board. It is
-      dark everywhere except a sharp-edged beam (hot spot, rim, spill,
-      rough edge) at the torch position in that element's own
-      coordinates, set by extra.js.
-   2. On the land behind, .mc-night darkens the photo except for a
-      larger, softer spill (the beam keeps going past the sign).
+/* ---- Night: the land goes dark and a torch lands on the sign ----
+   1. The board, posts and stick sign each hold a .mc-lamp layer, so
+      the beam turns with the board. extra.js sets the torch position.
+   2. .mc-night darkens the photo except a larger, softer spill.
    3. The board casts a shadow onto that spill (.mc-night__shadow).
-   extra.js moves the torch a little, like a hand; without JS the
+   extra.js moves the torch a little, like a hand. Without JS the
    board is simply dark. */
 .mc-lamp { display: none; }
 body.has-masthead {
@@ -1835,12 +1576,10 @@ body:has(.mc-next) .md-footer__inner { display: none; }
 .mc-sign__map { overflow: hidden; }
 
 /* ================================================================
-   Home sign v6 (23 Nov 2026, evening): closer still to the Roys Peak
-   Track sign. Text on the left, map on the right, rows sized to the
-   longest name, a gold title line, the Hockey sign on the same square
-   green post as the main sign, light weathering, brighter stars that
-   sit above the night (so the torch never brightens them), and a top
-   line with no background until hover.
+   Home sign v6: text left, map right, rows sized to the longest name,
+   gold title line, Hockey sign on its own square post, light
+   weathering, stars above the night layer (the torch never brightens
+   them), top line with no background until hover.
    ================================================================ */
 body.has-masthead {
   --weather: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Cfilter id='w' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .11' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .91 0 0 0 0 .85 1.6 0 0 0 -0.95'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23w)'/%3E%3Cg fill='none' stroke='%23f2efe6' stroke-opacity='.32' stroke-width='.6' stroke-linecap='round'%3E%3Cpath d='M14 38l58-4'/%3E%3Cpath d='M120 150l36 6'/%3E%3Cpath d='M210 60l52-9'/%3E%3Cpath d='M60 120l14 9'/%3E%3Cpath d='M240 170l30-2'/%3E%3Cpath d='M168 24l22 3'/%3E%3C/g%3E%3C/svg%3E");
@@ -1848,9 +1587,8 @@ body.has-masthead {
 /* The board sizes itself to its content */
 body.has-masthead .mc-sign { width: max-content; max-width: calc(100vw - 2rem); }
 .mc-sign__board { gap: 0.9rem; padding: 0.55rem 0.85rem 0.6rem 1rem; }
-/* The map slot has a fixed width. Safari sized the board from the map
-   photo's natural width instead of this slot, and stretched the text
-   column to fill the extra room (a wide empty middle, 23 Nov 2026).
+/* The map slot has a fixed width. Without it, Safari sizes the board
+   from the photo's natural width and stretches the text column.
    An explicit width plus contain: inline-size stops that. */
 body.has-masthead { --map-w: 7.2rem; }
 .md-typeset figure.mc-sign__map, figure.mc-sign__map {
@@ -1865,9 +1603,8 @@ body.has-masthead { --map-w: 7.2rem; }
   font-size: 1.55rem; line-height: 1.05;
   color: var(--sign-gold);
 }
-/* Rows: chip | name | arrow | count. The name column is as wide as the
-   longest name, so the arrow sits right after it, the same distance
-   from the name as the count is from the arrow. */
+/* Rows: chip | name | arrow | count. The name column is as wide as
+   the longest name, so the arrow sits right after it. */
 .md-typeset ul.mc-sign__list, .mc-sign__list {
   display: grid;
   grid-template-columns: auto auto auto auto;
@@ -2001,21 +1738,19 @@ body[data-md-color-scheme="default"].has-masthead .md-header:focus-within {
   .md-typeset .mc-sign__title, .mc-sign__title { font-size: 1.2rem; }
   body.has-masthead { --map-w: 5rem; }
 }
-/* The header is 3.1rem tall (2.4rem bar + its padding), so the photo
-   starts under its very top edge; with the bar now transparent, the
-   old 2.4rem offset left a strip of page colour showing. */
+/* The header is 3.1rem tall (2.4rem bar + padding), so the photo
+   starts under its top edge. With the bar transparent, a 2.4rem
+   offset left a strip of page colour. */
 body.has-masthead .masthead { margin-top: -3.1rem; }
 
 /* ================================================================
-   Weathering v3 (23 Nov 2026, late): modelled on painted DOC signs
-   that have stood a few years in the open.
-   - a few broad grime streaks that start at the top edge, under the
-     gold cap, and fade as they run down (rain washes dirt off the top),
-   - a dark line of dirt just under the cap,
-   - paint chalky where the sun hits (top left),
-   - splash dirt along the bottom,
-   - small grey paint chips, almost all on the edges and corners,
-   - posts: the same streaks, dirtier and damper towards the ground.
+   Weathering: painted DOC signs a few years in the open.
+   - grime streaks from under the gold cap, fading downward
+   - a dark line of dirt just under the cap
+   - chalky paint where the sun hits (top left)
+   - splash dirt along the bottom
+   - small grey paint chips, mostly on edges and corners
+   - posts: the same streaks, dirtier near the ground
    ================================================================ */
 body.has-masthead {
   --weather: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='300' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.35' stop-color='%23fff' stop-opacity='.6'/%3E%3Cstop offset='.8' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect width='100%' height='100%' fill='url(%23g)'/%3E%3C/mask%3E%3Cfilter id='s' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09 .004' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .09 0 0 0 0 .06 3.2 0 0 0 -1.75'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='100%' height='100%' filter='url(%23s)' mask='url(%23m)'/%3E%3C/svg%3E");
@@ -2084,17 +1819,14 @@ body.has-masthead {
 .mc-stick .mc-stick__pole.mc-sign__post { background-position: 40px 0, 0 0, 0 0, 0 0; }
 
 /* ================================================================
-   Home sign v7 (23 Nov 2026): laid out like the Roys Peak Track
-   trailhead sign. Board: white serif title across the top; under it,
-   a white "starts here" label and a column of destinations on the
-   left, a large map on the right with the camera and house symbols, a
-   symbol row under the map, the site mark bottom left. Posts: square,
-   dark green, standing a little above the board. The narrow Hockey
-   sign follows the "No drones / Keep to track" post: yellow text,
-   symbol, yellow text, symbol, on one square post.
-   Every width here is explicit (no content sizing), so Safari and
-   Chrome draw the same board. The perspective scales with the board
-   width, so the angle looks the same whatever the board's size.
+   Home sign v7: laid out like the Roys Peak Track trailhead sign.
+   Board: white serif title; under it a "starts here" label and the
+   destinations on the left, a large map on the right with symbols,
+   a symbol row under the map, the site mark bottom left. Posts:
+   square, dark green, a little above the board. The Hockey sign
+   follows the "No drones / Keep to track" post.
+   Every width is explicit (no content sizing), so Safari and Chrome
+   draw the same board. Perspective scales with the board width.
    ================================================================ */
 body.has-masthead {
   --board-w: 23rem;
@@ -2201,8 +1933,7 @@ body.has-masthead .mc-sign.mc-sign--rp {
 .md-typeset .mc-sign--rp .mc-sign__map img, .mc-sign--rp .mc-sign__map img {
   width: 100%; height: auto; object-fit: fill;
 }
-/* map pins: the camera and house symbols with place names (the v5 style
-   Mat approved), sized for the bigger map */
+/* map pins: the camera and house symbols with place names, sized for the bigger map */
 .mc-sign--rp .mc-pin > .mc-sign__chip { width: 0.85rem; height: 0.85rem; }
 .mc-sign--rp .mc-pin > .mc-sign__chip svg { width: 0.58rem; height: 0.58rem; }
 .mc-sign--rp .mc-pin__label { font-size: 0.46rem; }
@@ -2275,13 +2006,10 @@ body.has-masthead .mc-sign--rp .mc-stick {
 }
 
 /* ================================================================
-   One-point perspective (23 Nov 2026). The vanishing point is the
-   middle of the screen, as in the photo, where the horizon sits
-   level. .mc-scene covers the viewport (the cover page does not
-   scroll) and holds the perspective; the sign only turns (rotateY)
-   inside it, so its top and bottom edges run toward that one point:
-   nearly level near the middle of the screen, sloping more the
-   further they are from it.
+   One-point perspective. The vanishing point is the middle of the
+   screen, where the photo's horizon is. .mc-scene covers the viewport
+   and holds the perspective. The sign only turns (rotateY), so its
+   edges run toward that one point.
    ================================================================ */
 .mc-scene { display: none; }
 body.has-masthead .mc-scene {
@@ -2295,7 +2023,7 @@ body.has-masthead .mc-scene {
 }
 body.has-masthead .mc-scene .mc-sign { pointer-events: auto; }
 body.has-masthead .mc-sign.mc-sign--rp {
-  transform: rotateY(var(--tilt, -25deg));   /* option D, Mat 24 Nov 2026 */
+  transform: rotateY(var(--tilt, -25deg));   /* layout option D */
   transform-origin: right center;
 }
 /* Home page: the MC shield alone, no site name after it */
@@ -2306,11 +2034,10 @@ body.has-masthead .md-header__title { visibility: hidden; }
 }
 
 /* ================================================================
-   Posts into the ground (23 Nov 2026, Mat's notes). The board stands
-   a little further back in the scene, with a clear stretch of post
-   under it (--expose), and each post meets the ground at a ragged
-   tussock edge instead of a long fade. The Hockey post stands a
-   little further back again, so its ground line is a touch higher.
+   Posts into the ground. The board stands back a little with a clear
+   stretch of post under it (--expose). Each post meets the ground at
+   a ragged tussock edge. The Hockey post stands further back, so its
+   ground line is a touch higher.
    ================================================================ */
 body.has-masthead {
   --ground: clamp(3.2rem, 13vh, 7.5rem);    /* ground line above the photo bottom */
@@ -2340,10 +2067,9 @@ body.has-masthead .mc-sign.mc-sign--rp { scale: 0.94; }
 }
 
 /* ================================================================
-   Sign test, 24 Nov 2026 (Mat's notes): narrower sign. The text column
-   has a fixed width so "Favourite Quotes" wraps onto two lines; the
-   map keeps the map image's own shape; the board is only as wide as
-   text + map. The post feet blur softly into the last bit of ground.
+   Narrow sign: the text column has a fixed width, so "Favourite
+   Quotes" wraps to two lines. The board is only as wide as text +
+   map. The post feet blur into the ground.
    ================================================================ */
 body.has-masthead {
   --text-w: 5.8rem;
@@ -2378,11 +2104,10 @@ body.has-masthead .mc-sign.mc-sign--rp { width: max-content; }
 @media screen and (max-width: 44.9375em) {
   body.has-masthead { --text-w: 6.2rem; --map-w: 6.8rem; }
 }
-/* Sign test 2: the map runs from the top of the white label to the
-   bottom of the last row. The picture keeps its own proportions
-   (380 x 449): it fills the height and is anchored to the east coast,
-   so a strip of sea and Fiordland is cropped on the west, never
-   stretched. Pins sit on the picture, so they stay on their places. */
+/* The map runs from the top of the white label to the bottom of the
+   last row. The picture (380 x 449) fills the height, anchored to the
+   east coast: the west is cropped, never stretched. Pins sit on the
+   picture, so they stay on their places. */
 .mc-sign--rp .mc-sign__text { display: contents; }
 .mc-sign--rp .mc-sign__board {
   grid-template-rows: auto auto auto auto;
@@ -2410,9 +2135,8 @@ body.has-masthead .mc-sign.mc-sign--rp { width: max-content; }
 .md-typeset .mc-sign--rp .mc-sign__map img, .mc-sign--rp .mc-sign__map img {
   display: block; width: 100%; height: 100%; object-fit: fill;
 }
-/* Sign test 3: the tall map frame Mat approved (v5/v6 look): narrow
-   portrait frame with a cream border, about 0.58 wide to 1 high, the
-   island anchored on the east coast. */
+/* Tall map frame: narrow portrait, cream border, about 0.58 wide to
+   1 high, island anchored on the east coast. */
 body.has-masthead { --map-w: 7rem; }
 .md-typeset .mc-sign--rp figure.mc-sign__map, .mc-sign--rp figure.mc-sign__map {
   border: 0.15rem solid var(--sign-cream);
@@ -2422,13 +2146,12 @@ body.has-masthead { --map-w: 7rem; }
 /* centre-crop like the approved version, so the whole island from
    Golden Bay to Rakiura stays in the frame */
 .mc-sign--rp .mc-sign__mapimg { right: auto; left: 50%; transform: translateX(-50%); }
-/* Match the approved v5/v6 map exactly: the picture fills the tall
-   frame (object-fit: fill), which narrows the island sideways. Pins
-   are placed in % of the picture, so they stay on their places. */
+/* The picture fills the tall frame (object-fit: fill), which narrows
+   the island sideways. Pins are in % of the picture. */
 .mc-sign--rp .mc-sign__mapimg { inset: 0; left: 0; transform: none; aspect-ratio: auto; width: auto; }
 
-/* Sign test 4: the signs stand lower and a little further left (Mat's
-   arrow), and the posts blur a little more into the tussock. */
+/* The signs stand low and a little to the left, and the posts blur
+   into the tussock. */
 body.has-masthead {
   --ground: clamp(0.8rem, calc(13vh - 3.4rem), 4.1rem);
   --sign-right: calc(clamp(1.4rem, 8vw, 7rem) + 3.7rem);
@@ -2464,15 +2187,12 @@ body[data-md-color-scheme].has-masthead .md-header { transition: opacity 0.6s ea
 body[data-md-color-scheme].has-masthead.mc-idle .md-header { transition: opacity 0.6s ease 0s, background-color 0.25s ease; }
 
 /* ================================================================
-   Sign test 9 (24 Nov 2026, Mat): the sign is part of the photo.
-   .mc-scene is a layer the size of the photo (1600 x 1200 px) and
-   extra.js moves and scales it exactly as object-fit: cover moves and
-   scales the photo (--ox, --oy, --s). Everything inside is placed in
-   photo pixels, so on any screen, phone included, the sign stands on
-   the same tussock at the same size against the land. The vanishing
-   point is a fixed point of the photo. The rules use "html body" so
-   they win over all the older phone rules: the sign is the same
-   everywhere.
+   The sign is part of the photo. .mc-scene is the size of the photo
+   (1600 x 1200 px), and extra.js moves and scales it exactly as
+   object-fit: cover does the photo (--ox, --oy, --s). Everything
+   inside is in photo pixels, so on any screen the sign stands on the
+   same tussock at the same size. The rules use "html body" to win
+   over the older phone rules.
    ================================================================ */
 html body.has-masthead {
   --expose: 3.6rem;
@@ -2480,7 +2200,7 @@ html body.has-masthead {
   --text-w: 5.8rem;
   --map-w: 7rem;
   --board-w: 23rem;
-  --k: 0.86;          /* sign size against the photo: half of test 9 (Mat, 24 Nov) */
+  --k: 0.86;          /* sign size against the photo */
 }
 /* the photo: on narrow screens keep the left side (the sign) in view */
 html body.has-masthead .masthead img { object-position: 0% 58%; }
@@ -2505,7 +2225,7 @@ html body.has-masthead .mc-scene .mc-sign.mc-sign--rp {
   left: 210px;                                        /* board left edge, photo px */
   bottom: calc(1200px - 1045px + var(--expose));      /* ground line at photo y 1045 */
   width: max-content;
-  scale: calc(var(--k) * var(--rf, 1) * var(--stretch-x, 1.092)) calc(var(--k) * var(--rf, 1) * var(--stretch-y, 0.95));   /* --rf undoes the theme's bigger root font on wide screens; 4% wider, then 5% wider and 5% shorter (Mat, 24 Nov) */
+  scale: calc(var(--k) * var(--rf, 1) * var(--stretch-x, 1.092)) calc(var(--k) * var(--rf, 1) * var(--stretch-y, 0.95));   /* --rf undoes the theme's bigger root font on wide screens */
   transform: rotateY(var(--turn, 30deg));             /* turned enough that the posts show their outer sides, as at Roys Peak */
   transform-origin: 0 calc(100% + var(--expose));     /* the near post foot */
   transform-style: preserve-3d;
@@ -2537,12 +2257,9 @@ html body.has-masthead .mc-sign--rp .mc-sign__post {
   background-blend-mode: soft-light, normal, soft-light, normal;
 }
 
-/* Post sides and tops: real 3D faces of square posts. Each post has a
-   left side, a right side and a top; backface-visibility hides any
-   face that points away from the camera, so the posts always show the
-   faces that a camera at the middle of the photo would see. The board
-   and the Hockey panel hide the parts of the sides that are behind
-   them. The tops get the high sun. */
+/* Post sides and tops are real 3D faces. backface-visibility hides
+   faces that point away from the camera. The board and Hockey panel
+   hide the parts of the sides behind them. The tops get the sun. */
 .mc-face, .mc-sign__ground, .mc-stick__ground { display: none; }
 html body.has-masthead .mc-sign--rp .mc-face {
   display: block;
@@ -2608,9 +2325,8 @@ html body.has-masthead .mc-sign--rp .mc-face--l-cap { left: calc(-1 * var(--post
 html body.has-masthead .mc-sign--rp .mc-face--r-cap { left: 100%; }
 html body.has-masthead .mc-sign--rp .mc-face--h-cap { left: calc(50% - var(--post-w2) / 2); top: calc(-1 * var(--post-w2)); }
 
-/* Ground shadow. The sun in the photo is high, so the shadow is short
-   and falls just behind the sign: a soft patch lying flat on the
-   ground (rotateX 90deg), under the board and around the post feet. */
+/* Ground shadow: a short, soft patch lying flat (rotateX 90deg)
+   under the board and around the post feet. */
 html body.has-masthead .mc-sign--rp .mc-sign__ground,
 html body.has-masthead .mc-sign--rp .mc-stick__ground {
   display: block;
@@ -2641,9 +2357,9 @@ html body.has-masthead .mc-sign--rp .mc-stick__ground {
 [data-md-color-scheme="slate"] .mc-sign--rp .mc-sign__ground,
 [data-md-color-scheme="slate"] .mc-sign--rp .mc-stick__ground { opacity: 0; }
 
-/* Hockey: to the left of the main sign and a little further back
-   (translateZ), facing the same way; one square post, the panel on
-   its front, the post top just above the panel. Same on every screen. */
+/* Hockey: left of the main sign, a little further back (translateZ),
+   facing the same way. One square post, panel on its front, post top
+   just above the panel. */
 html body.has-masthead .mc-sign--rp .mc-stick {
   display: block;
   top: auto;
@@ -2674,32 +2390,25 @@ html body.has-masthead .mc-sign--rp .mc-stick {
   transform-origin: 50% calc(100% + var(--expose) - 0.1rem);
 }
 
-/* Post sides at the ground. A side face goes back from the post, so
-   its foot climbs as it goes back; with the tussock cut-out on such a
-   narrow face, its bottom corner showed as a dark wedge below the
-   front face's foot. The sides now fade out with a soft gradient that
-   ends higher than the front face's foot. */
+/* Post sides at the ground: a side face's foot climbs as it goes
+   back, which showed as a dark wedge. The sides fade out with a soft
+   gradient that ends above the front face's foot. */
 html body.has-masthead .mc-sign--rp .mc-face:not(.mc-face--cap) {
   -webkit-mask: linear-gradient(180deg, #000 calc(100% - 3rem), rgba(0, 0, 0, 0.35) calc(100% - 2.3rem), transparent calc(100% - 1.7rem));
   mask: linear-gradient(180deg, #000 calc(100% - 3rem), rgba(0, 0, 0, 0.35) calc(100% - 2.3rem), transparent calc(100% - 1.7rem));
 }
 
 /* ================================================================
-   Lighting (24 Nov 2026, Mat): match the photo's sun. In the photo the
-   tussocks are lit on their left and throw their shadows to the right
-   and a little back, in warm, fairly low winter sun. With the sign
-   turned 30 degrees, that sun comes in almost along the board, from
-   the left:
-   - the left sides of the posts face the sun: lit, warm (brightest)
-   - the post tops: lit
-   - the fronts of the board, posts and Hockey panel: the sun only
-     grazes them, so they sit in soft sky light: a touch darker, cooler
-   - the right sides of the posts: in shade (darkest)
-   - the far post's left side is shaded by the board above the board's
-     bottom edge; under the board the sun gets in
-   - ground shadows: long, thin bands that run to the right and a
-     little back from each post and panel
-   Day only; the night torch is not changed.
+   Lighting to match the photo's sun (warm, low, from the left). With
+   the sign turned 30 degrees:
+   - post left sides face the sun: brightest, warm
+   - post tops: lit
+   - fronts of board, posts, Hockey panel: soft sky light, a touch
+     darker and cooler
+   - post right sides: shade (darkest)
+   - the far post's left side is shaded by the board, except under it
+   - ground shadows: long, thin bands to the right and a little back
+   Day only. The night torch is not changed.
    ================================================================ */
 body[data-md-color-scheme="default"].has-masthead { --sun: #f0d29c; }
 
@@ -2768,9 +2477,9 @@ html body[data-md-color-scheme="default"].has-masthead .mc-sign--rp .mc-face--ca
   background-blend-mode: soft-light, normal;
 }
 
-/* ground shadows: shapes worked out from the sun (about 50 degrees up,
-   from the left and a little in front) and the sign's size; blurred,
-   broken up like shadow on tussock, and fading with distance */
+/* Ground shadows: shapes from the sun (about 50 degrees up, from the
+   left and a little in front) and the sign's size; blurred, broken
+   up like shadow on tussock, fading with distance. */
 html body.has-masthead .mc-sign--rp .mc-sign__ground {
   left: -3rem;
   right: auto;
@@ -2792,15 +2501,13 @@ html body.has-masthead .mc-sign--rp .mc-stick__ground {
 html body[data-md-color-scheme="slate"].has-masthead .mc-sign--rp .mc-face { filter: brightness(0.16) saturate(0.6); }
 
 /* ================================================================
-   Photo match, pass 2 (24 Nov 2026)
-   - no 2D drop shadow behind the board and the Hockey panel: in the
-     photo a shadow can only fall on the ground (done in 3D above), so
-     a soft shadow "behind" the board read as a sticker
-   - the board and the panel have a thickness: their top edges are lit
-     by the sun, as the post tops are
-   - where the board meets the posts the corner is a little darker
-   - a touch of the camera's own softness on the sign, so it is no
-     sharper than the tussock beside it
+   Photo match:
+   - no 2D drop shadow behind the board or Hockey panel (a shadow can
+     only fall on the ground; done in 3D above)
+   - the board and panel have thickness, with sunlit top edges
+   - darker corners where the board meets the posts
+   - a touch of camera softness, so the sign is no sharper than the
+     tussock beside it
    ================================================================ */
 html body.has-masthead .mc-sign--rp .mc-sign__board,
 html body.has-masthead .mc-sign--rp .mc-stick__panel {
@@ -2842,11 +2549,8 @@ html body[data-md-color-scheme="default"].has-masthead .mc-sign--rp :is(.mc-face
 }
 
 /* ================================================================
-   The Hockey panel has a real thickness (24 Nov 2026, Mat): it stands
-   0.45rem out from the pole (as thick as a real routed panel against a
-   100 mm post), and its left end shows as a lit edge, the
-   same turn cue as the pole's side. Before, the panel had no edge and
-   looked like a flat card held square to the viewer.
+   The Hockey panel has thickness: 0.45rem out from the pole, with a
+   lit left edge as the turn cue.
    ================================================================ */
 html body.has-masthead .mc-sign--rp .mc-stick__panel { transform: translateZ(0.45rem); }
 html body.has-masthead .mc-sign--rp .mc-face--panel-top { transform: translateZ(0.45rem) rotateX(90deg); }
@@ -2868,14 +2572,11 @@ html body[data-md-color-scheme="default"].has-masthead .mc-sign--rp .mc-face--pa
 }
 
 /* ================================================================
-   Post twist (24 Nov 2026, Mat): each post turns 10 degrees against
-   the sign's turn (clockwise seen from above), so the posts read as
-   turned as much as the board. Each post turns about its front corner
-   where the board (or the Hockey panel) meets it, so that join stays
-   tight with no gap; the other corner goes back (main posts) or into
-   the panel's thickness (Hockey, hidden). Every part of a post (front,
-   sides, top) turns about the same line. Offsets: from each part's own
-   turning point to that corner.
+   Post twist: each post turns 10 degrees against the sign's turn
+   (clockwise seen from above). Each post turns about the front corner
+   where the board (or Hockey panel) meets it, so that join stays
+   tight. Every part of a post (front, sides, top) turns about the same
+   line. Offsets: from each part's own turning point to that corner.
    ================================================================ */
 html body.has-masthead .mc-sign--rp { --post-twist: -10deg; --ph: calc(var(--post-w2) / 2); --pw: var(--post-w2); }
 /* near post: corner at its right front edge (x = 0) */
