@@ -25,6 +25,10 @@ nav = [
     { "Getting a Broken Zotero Tab Out of Word" = "ai/Getting a Broken Zotero Tab Out of Word.md" },
     { "When a Tool Says “Written” and the File Says Otherwise" = "ai/When a Tool Says “Written” and the File Says Otherwise.md" },
     { "A Test That Passed for the Wrong Reason" = "ai/A Test That Passed for the Wrong Reason.md" },
+    { "The Receiver Was Plugged In the Whole Time" = "ai/The Receiver Was Plugged In the Whole Time.md" },
+    { "A Pass That Was Really an Error" = "ai/A Pass That Was Really an Error.md" },
+    { "A Recommendation That Flipped Without Warning" = "ai/A Recommendation That Flipped Without Warning.md" },
+    { "Writing Down My Mistakes Did Not Stop Them" = "ai/Writing Down My Mistakes Did Not Stop Them.md" },
   ] },
   { "Projects" = [
     # { "Stream Test" = "projects/streaming.md" },
