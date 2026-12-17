@@ -3,7 +3,11 @@ path: /docs
 title: Favourite Quotes
 share: "true"
 ---
+> "When the fear of death is gone, the joy of living is all that remains."
+> 
+> <cite>Dai Henwood</cite>
 
+---
 
 > “Common sense is nothing more than a deposit of prejudices laid down in the mind before you reach eighteen.”
 >
